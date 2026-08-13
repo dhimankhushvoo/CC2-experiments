@@ -1,0 +1,90 @@
+Exp2.1 Search Insert Position (leetcode problem 35)
+Aim: 
+Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
+
+Algorithm:
+1) Start.
+2) Set low = 0 and high = n - 1.
+3) Repeat while low <= high:
+  -> Find the middle index:
+
+      mid = (low + high) / 2
+     i) If nums[mid] == target, return mid.
+     ii) If nums[mid] > target, move to the left half:
+     
+      high = mid - 1
+     i) Otherwise, move to the right half:
+      
+      low = mid + 1
+4) If the target is not found, return low (the correct insertion position).
+5) Stop.
+
+Code:
+class Solution:
+    def searchInsert(self, nums, target):
+        low = 0
+        high = len(nums) - 1
+
+        while low <= high:
+            mid = low + (high - low) // 2
+
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] > target:
+                high = mid - 1
+            else:
+                low = mid + 1
+
+        return low
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Exp 2.2 Implement Queue using stack (leetcode problem 232)
+Aim:
+Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (push, peek, pop, and empty).
+
+Algorithm:
+Algorithm SearchQueue(target)
+
+1. Start
+
+2. While s2 is not empty:
+       if s2.top() == target:
+            return "Found"
+       remove top element from s2
+
+3. While s1 is not empty:
+       if s1.top() == target:
+            return "Found"
+       remove top element from s1
+
+4. return "Not Found"
+
+5. Stop
+
+Code:
+class MyQueue:
+
+    def __init__(self):
+        self.s1 = []
+        self.s2 = []
+
+    def push(self, x):
+        self.s1.append(x)
+
+    def pop(self):
+        if not self.s2:
+            while self.s1:
+                self.s2.append(self.s1.pop())
+
+        front = self.s2[-1]
+        self.s2.pop()
+        return front
+
+    def peek(self):
+        if not self.s2:
+            while self.s1:
+                self.s2.append(self.s1.pop())
+
+        return self.s2[-1]
+
+    def empty(self):
+        return not self.s1 and not self.s2
